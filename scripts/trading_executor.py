@@ -437,7 +437,7 @@ class TradingService:
         try:
             env = self.TRD_ENV_MAP.get(trd_env, self.trd_env) if trd_env else self.trd_env
             
-            ret, data = self._trade_ctx.get_position_list(trd_env=env)
+            ret, data = self._trade_ctx.position_list_query(trd_env=env)
             
             if ret == RET_OK:
                 positions = data if isinstance(data, list) else []
@@ -486,7 +486,7 @@ class TradingService:
         try:
             env = self.TRD_ENV_MAP.get(trd_env, self.trd_env) if trd_env else self.trd_env
             
-            ret, data = self._trade_ctx.get_funds(trd_env=env)
+            ret, data = self._trade_ctx.accinfo_query(trd_env=env)
             
             if ret == RET_OK:
                 funds = data[0] if isinstance(data, list) and len(data) > 0 else data
@@ -538,7 +538,7 @@ class TradingService:
             env = self.TRD_ENV_MAP.get(trd_env, self.trd_env) if trd_env else self.trd_env
             
             # 查询今日订单
-            ret, data = self._trade_ctx.get_order_list(
+            ret, data = self._trade_ctx.order_list_query(
                 trd_env=env
             )
             
